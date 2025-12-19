@@ -1,0 +1,54 @@
+import { AppMainNav } from '@/components/nav/app-main-nav'
+import { Theme } from '@/theme'
+import {
+  Container,
+  CssBaseline,
+  GlobalStyles,
+  ThemeProvider,
+} from '@mui/material'
+import { TanStackDevtools } from '@tanstack/react-devtools'
+import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
+import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+
+const globalStyles = (
+  <GlobalStyles
+    styles={({ palette, alpha }) => ({
+      '#app': {
+        height: '100%',
+        backgroundImage: `
+          linear-gradient(to right, ${alpha(palette.divider, 0.07)} 1px, transparent 1px),
+          linear-gradient(to bottom, ${alpha(palette.divider, 0.07)} 1px, transparent 1px)
+        `,
+        backgroundSize: '64px 64px',
+      },
+    })}
+  />
+)
+
+export const Route = createRootRoute({
+  component: () => (
+    <>
+      <HeadContent />
+
+      <ThemeProvider theme={Theme}>
+        <CssBaseline />
+        {globalStyles}
+        <Container maxWidth="md">
+          <AppMainNav />
+          <Outlet />
+        </Container>
+      </ThemeProvider>
+      <TanStackDevtools
+        config={{
+          position: 'bottom-right',
+        }}
+        plugins={[
+          {
+            name: 'Tanstack Router',
+            render: <TanStackRouterDevtoolsPanel />,
+          },
+        ]}
+      />
+    </>
+  ),
+})

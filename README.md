@@ -1,2 +1,1 @@
-# gdgoc-elte
-
+# GDGoC ELTE Chapter 2025/2025 Website
