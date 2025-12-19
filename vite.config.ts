@@ -23,4 +23,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  define: {
+    linktreeURL: JSON.stringify(
+      'https://eurydia.github.io/gdgoc-elte-linktree/',
+    ),
+  },
 })

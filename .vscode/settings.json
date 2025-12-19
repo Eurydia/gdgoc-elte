@@ -11,5 +11,6 @@
   "editor.codeActionsOnSave": {
     "source.sortImports": "always",
     "source.removeUnusedImports": "explicit"
-  }
+  },
+  "typescript.suggest.autoImports": true
 }

@@ -20,6 +20,7 @@ const globalStyles = (
           linear-gradient(to bottom, ${alpha(palette.divider, 0.07)} 1px, transparent 1px)
         `,
         backgroundSize: '64px 64px',
+        overflow: 'auto',
       },
     })}
   />
@@ -33,7 +34,7 @@ export const Route = createRootRoute({
       <ThemeProvider theme={Theme}>
         <CssBaseline />
         {globalStyles}
-        <Container maxWidth="md">
+        <Container maxWidth="md" sx={{ paddingY: 2 }}>
           <AppMainNav />
           <Outlet />
         </Container>
