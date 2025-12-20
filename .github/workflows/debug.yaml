@@ -1,8 +1,9 @@
 on:
     workflow_dispatch:
+    
         
 jobs:
-    test:
+    build-app:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout app and submodule
@@ -13,9 +14,16 @@ jobs:
                 token: ${{ secrets.CONTENT_SUBMOD_PAT }}
             - name: setup node
               uses: actions/setup-node@v4
-            - run: npm ci
-            - run: npm run build-content
-            - run: cat ./public/content/content-map.json
+            - name: install deps
+              run: npm ci
+            - name: build site content
+              run: npm run build-content
+            - name: build app
+              run: npm run build
+            - name: deploy app
+              uses: peaceiris/actions-gh-pages@v4
+              with:
+                publish_dir: dist
 
             
 
