@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { globbySync } from 'globby'
+import { execFileSync } from 'node:child_process'
 import { basename, dirname, extname, join } from 'path'
 import { default as rehypeSanitize } from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
@@ -29,7 +30,30 @@ const processor = unified()
   .use(rehypeSanitize)
   .use(rehypeStringify)
 
-export function mdToHtmlFragment(path: string) {
+function getFirstCommitedDate(path: string) {
+  // ite / gdgoc - elte(main)
+  // $ git -C content log --diff-filter=A --reverse --pretty=format:"%cI" -- content/about.md
+  const stdout = execFileSync(
+    'git',
+    [
+      '-C',
+      'content',
+      'log',
+      '--diff-filter=A',
+      '--reverse',
+      '--pretty=format:"%cI"',
+      '--',
+      `content/${path}`,
+    ],
+    {
+      encoding: 'utf-8', // returns string
+      stdio: ['ignore', 'pipe', 'pipe'],
+    },
+  )
+  return JSON.parse(stdout)
+}
+
+function mdToHtmlFragment(path: string) {
   if (!existsSync(path)) {
   }
   const file = new VFile(readFileSync(path))
@@ -69,6 +93,8 @@ function main() {
       thumbnail = htmlData.matter?.thumbnail
     }
     const rawName = basename(entry.dirent.name, extname(entry.dirent.name))
+
+    console.debug(getFirstCommitedDate(entry.path))
 
     routeData[entry.path] = {
       created: entry.stats?.ctime.toDateString() ?? '',

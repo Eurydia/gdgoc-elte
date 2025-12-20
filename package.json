@@ -9,7 +9,7 @@
     "lint": "eslint",
     "format": "prettier",
     "check": "prettier --write . && eslint --fix",
-    "build-content": "npx tsx ./scripts/build-content.ts"
+    "build-content": "npx tsx ./scripts/build-content.mts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
