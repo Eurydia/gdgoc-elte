@@ -64,68 +64,70 @@ function App() {
         <Typography variant="h2">Recent</Typography>
         <SlideShow items={highlightItems} />
       </Stack>
-      <Stack spacing={2} sx={{ paddingBottom: 2 }}>
+      <Stack spacing={4} sx={{ paddingBottom: 2 }}>
         <StyledLink to="/updates" variant="h2">
           Updates
         </StyledLink>
-        <Box padding={4}>
-          <Paper
-            elevation={0}
-            sx={{
-              overflow: 'hidden',
-              borderRadius: 4,
-            }}
-          >
-            <CardMedia
-              component={'img'}
-              src={main?.thumbnail}
-              sx={{ aspectRatio: '21/10' }}
-              loading="lazy"
-            />
-            <StyledLink
-              to={'/updates/$'}
-              params={{ _splat: encodeURIComponent(main?.title ?? '') }}
+        <Stack padding={2} spacing={2}>
+          <Box>
+            <Paper
+              elevation={0}
               sx={{
-                padding: 3,
-                display: 'block',
+                overflow: 'hidden',
+                borderRadius: 4,
               }}
             >
-              {main?.title}
-            </StyledLink>
-          </Paper>
-        </Box>
-        <Grid container columns={{ md: 2 }} spacing={2}>
-          {secondary.map(({ thumbnail, title }, i) => {
-            return (
-              <Grid size={1} key={i}>
-                <Paper
-                  elevation={0}
-                  sx={{
-                    overflow: 'hidden',
-                    borderRadius: 4,
-                  }}
-                >
-                  <CardMedia
-                    component={'img'}
-                    src={thumbnail}
-                    sx={{ aspectRatio: '21/10' }}
-                    loading="lazy"
-                  />
-                  <StyledLink
-                    to={'/updates/$'}
-                    params={{ _splat: encodeURIComponent(title) }}
+              <CardMedia
+                component={'img'}
+                src={main?.thumbnail}
+                sx={{ aspectRatio: '21/10' }}
+                loading="lazy"
+              />
+              <StyledLink
+                to={'/updates/$'}
+                params={{ _splat: encodeURIComponent(main?.title ?? '') }}
+                sx={{
+                  padding: 3,
+                  display: 'block',
+                }}
+              >
+                {main?.title}
+              </StyledLink>
+            </Paper>
+          </Box>
+          <Grid container columns={{ md: 2 }} spacing={2}>
+            {secondary.map(({ thumbnail, title }, i) => {
+              return (
+                <Grid size={1} key={i}>
+                  <Paper
+                    elevation={0}
                     sx={{
-                      padding: 3,
-                      display: 'block',
+                      overflow: 'hidden',
+                      borderRadius: 4,
                     }}
                   >
-                    {title}
-                  </StyledLink>
-                </Paper>
-              </Grid>
-            )
-          })}
-        </Grid>
+                    <CardMedia
+                      component={'img'}
+                      src={thumbnail}
+                      sx={{ aspectRatio: '21/10' }}
+                      loading="lazy"
+                    />
+                    <StyledLink
+                      to={'/updates/$'}
+                      params={{ _splat: encodeURIComponent(title) }}
+                      sx={{
+                        padding: 3,
+                        display: 'block',
+                      }}
+                    >
+                      {title}
+                    </StyledLink>
+                  </Paper>
+                </Grid>
+              )
+            })}
+          </Grid>
+        </Stack>
       </Stack>
     </Stack>
   )

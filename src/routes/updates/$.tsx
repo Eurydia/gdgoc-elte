@@ -1,15 +1,29 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { getContentMap } from '@/api/content'
+import { createFileRoute, notFound } from '@tanstack/react-router'
+import { Box } from '@mui/material'
+import { getArticleContent, getContentMap } from '@/api/content'
 
 export const Route = createFileRoute('/updates/$')({
   component: RouteComponent,
   loader: async ({ params }) => {
     const contentMap = await getContentMap()
-    console.debug(decodeURIComponent(params._splat ?? ''))
+    const path = decodeURIComponent(params._splat ?? '')
+    const curr = contentMap[`updates/${path}`]
+
+    if (curr === undefined) {
+      throw notFound()
+    }
+
+    const content = await getArticleContent(curr.path)
+    if (!content) {
+      throw notFound()
+    }
+    return { content }
   },
 })
 
 function RouteComponent() {
-  const { _splat } = Route.useParams()
-  return <div>{`Hello "/updates/${decodeURIComponent(_splat ?? '')}"!`}</div>
+  const { content } = Route.useLoaderData()
+  return (
+    <Box component={'div'} dangerouslySetInnerHTML={{ __html: content }}></Box>
+  )
 }
