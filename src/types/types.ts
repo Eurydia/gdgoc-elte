@@ -7,7 +7,10 @@ const ContentDataSchema = z.object({
   path: z.string().array(),
 })
 
-export const ContentMapSchema = z.record(z.string(), ContentDataSchema)
+export const ContentMapSchema = z.record(
+  z.string(),
+  ContentDataSchema.optional(),
+)
 
 export type ContentData = z.output<typeof ContentDataSchema>
 export type ContentMap = z.output<typeof ContentMapSchema>
