@@ -11,19 +11,12 @@ jobs:
                 submodules: recursive
                 fetch-depth: 0
                 token: ${{ secrets.CONTENT_SUBMOD_PAT }}
-            - name: setup pnpm
-              uses: pnpm/action-setup@v4
-              with:
-                version: 10
             - name: setup node
               uses: actions/setup-node@v4
-            - run: pnpm install --frozen-lockfile
+            - run: npm ci
             - run: |
                 node -p "process.env.NODE_ENV"
-                pnpm config get production || true
-                pnpm config get only || true
-                pnpm list vfile || true
-            - run: pnpm run build-content
+            - run: npm run build-content
             - run: ls -la ./public/content
                 
             
