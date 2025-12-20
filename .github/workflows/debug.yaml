@@ -20,7 +20,7 @@ jobs:
               with:
                 cache: pnpm
             - run: pnpm install --frozen-lockfile
-            - run: npx tsx ./scripts/prepare.ts
+            - run: pnpm run build-content
             - run: |
                 ls -lha ./public/content
                 
