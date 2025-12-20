@@ -5,9 +5,16 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - name: Checkout app and submodule
+              uses: actions/checkout@v5
               with: 
                 submodules: recursive
                 fetch-depth: 0
                 token: ${{ secrets.CONTENT_SUBMOD_PAT }}
+            - name: setup node
+              uses: actions/setup-node@v4
+            - run: npm ci
+            - run: npm run build-content
+                
+            
 
