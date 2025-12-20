@@ -31,8 +31,6 @@ const processor = unified()
   .use(rehypeStringify)
 
 function getFirstCommitedDate(path: string) {
-  // ite / gdgoc - elte(main)
-  // $ git -C content log --diff-filter=A --reverse --pretty=format:"%cI" -- content/about.md
   const stdout = execFileSync(
     'git',
     [
@@ -41,7 +39,7 @@ function getFirstCommitedDate(path: string) {
       'log',
       '--diff-filter=A',
       '--reverse',
-      '--pretty=format:"%cI"',
+      '--pretty=format:%cI',
       '--',
       `content/${path}`,
     ],
@@ -50,7 +48,7 @@ function getFirstCommitedDate(path: string) {
       stdio: ['ignore', 'pipe', 'pipe'],
     },
   )
-  return JSON.parse(stdout)
+  return stdout.split('\n').pop()
 }
 
 function mdToHtmlFragment(path: string) {
@@ -86,6 +84,11 @@ function main() {
     onlyFiles: true,
     stats: true,
   })) {
+    const commitDate = getFirstCommitedDate(entry.path)
+    if (commitDate === undefined) {
+      continue
+    }
+
     const htmlData = mdToHtmlFragment(join(CONTENT_SRC_DIR, entry.path))
 
     let thumbnail: string | null = null
@@ -94,11 +97,9 @@ function main() {
     }
     const rawName = basename(entry.dirent.name, extname(entry.dirent.name))
 
-    console.debug(getFirstCommitedDate(entry.path))
-
     routeData[entry.path] = {
-      created: entry.stats?.ctime.toDateString() ?? '',
       thumbnail,
+      created: commitDate,
       title: rawName,
     }
 
