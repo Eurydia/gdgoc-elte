@@ -1,14 +1,19 @@
 import {
+  Box,
   Container,
   CssBaseline,
+  Divider,
   GlobalStyles,
+  Stack,
   ThemeProvider,
 } from '@mui/material'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { grey } from '@mui/material/colors'
 import { Theme } from '@/theme'
-import { AppMainNav } from '@/components/nav/app-main-nav'
+import { AppHeader } from '@/components/nav/app-header'
+import { AppFooter } from '@/components/nav/app-footer'
 
 const globalStyles = (
   <GlobalStyles
@@ -37,9 +42,18 @@ function Root() {
       <ThemeProvider theme={Theme}>
         <CssBaseline />
         {globalStyles}
-        <Container maxWidth="md" sx={{ paddingY: 4 }}>
-          <AppMainNav />
-          <Outlet />
+        <Container maxWidth="md">
+          <Stack spacing={4} sx={{ minHeight: '100dvh' }}>
+            <AppHeader />
+            <Box sx={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+              <Outlet />
+            </Box>
+            <Divider
+              flexItem
+              sx={{ borderWidth: 4, borderColor: grey['800'] }}
+            />
+            <AppFooter />
+          </Stack>
         </Container>
       </ThemeProvider>
       <TanStackDevtools

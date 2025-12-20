@@ -64,9 +64,9 @@ function App() {
         <Typography variant="h2">Recent</Typography>
         <SlideShow items={highlightItems} />
       </Stack>
-      <Stack spacing={2}>
+      <Stack spacing={2} sx={{ paddingBottom: 2 }}>
         <StyledLink to="/updates" variant="h2">
-          More updates
+          Updates
         </StyledLink>
         <Box padding={4}>
           <Paper
