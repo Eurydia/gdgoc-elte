@@ -58,7 +58,7 @@ export const AppFooter: FC = () => {
       >
         {socialLinks.map(({ icon, label, url }) => {
           return (
-            <Tooltip title={<Typography>{label}</Typography>}>
+            <Tooltip key={url} title={<Typography>{label}</Typography>}>
               <IconButton
                 disableRipple
                 component="a"

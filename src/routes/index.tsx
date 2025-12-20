@@ -20,7 +20,7 @@ export const Route = createFileRoute('/')({
   loader: async () => {
     const contentMap = await getContentMap()
 
-    const sortedItems: Array<ContentData> = [...Object.values(contentMap)]
+    const sortedItems = ([...Object.values(contentMap)] as Array<ContentData>)
       .filter((a) => a.path.length > 1)
       .toSorted((a, b) => {
         const da = new Date(a.created)

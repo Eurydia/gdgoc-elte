@@ -9,6 +9,7 @@ import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
+import { default as rehypeDocument } from 'rehype-document'
 import { unified } from 'unified'
 import { VFile } from 'vfile'
 import { matter } from 'vfile-matter'
@@ -30,6 +31,7 @@ const processor = unified()
   .use(remarkFrontmatter, ['yaml', 'toml'])
   .use(remarkRehype)
   .use(rehypeSanitize)
+  .use(rehypeDocument)
   .use(rehypeStringify)
 
 function getFirstCommitedDate(path: string) {
