@@ -10,9 +10,7 @@ export const Route = createFileRoute('/about')({
     if (curr === undefined) {
       throw notFound()
     }
-    console.debug(curr.path)
     const content = await getArticleContent(curr.path)
-    console.debug(content)
     if (!content) {
       throw notFound()
     }

@@ -102,7 +102,7 @@ function main() {
 
     const { dir, name } = path.parse(entry.path)
 
-    routeData[join(dir, `${name}.html`)] = {
+    routeData[join(dir, `${name}.html`).replaceAll(path.sep, '/')] = {
       thumbnail,
       created: commitDate,
       title: name,
