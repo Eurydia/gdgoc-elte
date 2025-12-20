@@ -13,7 +13,7 @@ import { VFile } from 'vfile'
 import { matter } from 'vfile-matter'
 
 type RouteData = {
-  thumbnail: string | null
+  thumbnail: string
   title: string
   created: string
 }
@@ -80,6 +80,7 @@ function main() {
   const routeData: Record<string, RouteData> = {}
 
   for (const entry of globbySync(`./**/*.md`, {
+    ignore: ['**/__*', '**/__*/**'],
     cwd: CONTENT_SRC_DIR,
     onlyFiles: true,
     stats: true,
@@ -90,13 +91,12 @@ function main() {
     }
 
     const htmlData = mdToHtmlFragment(join(CONTENT_SRC_DIR, entry.path))
-
-    let thumbnail: string | null = null
-    if (typeof htmlData.matter?.thumbnail === 'string') {
-      thumbnail = htmlData.matter?.thumbnail
+    const thumbnail = htmlData.matter?.thumbnail
+    if (typeof thumbnail !== 'string') {
+      continue
     }
-    const rawName = basename(entry.dirent.name, extname(entry.dirent.name))
 
+    const rawName = basename(entry.dirent.name, extname(entry.dirent.name))
     routeData[entry.path] = {
       thumbnail,
       created: commitDate,

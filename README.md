@@ -8,3 +8,4 @@ Need:
 - icons and SEO
 - index page for updates/
 - raw md splat router loader
+- individual blog design
