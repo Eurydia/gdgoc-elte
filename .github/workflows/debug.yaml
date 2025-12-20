@@ -10,4 +10,16 @@ jobs:
                 submodules: recursive
                 fetch-depth: 0
                 token: ${{ secrets.CONTENT_SUBMOD_PAT }}
+            - uses: pnpm/action-setup@v4
+              with:
+                run_install: true
+            - uses: actions/setup-node@v4
+              with:
+                cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: npx tsx ./scripts/prepare.ts
+            - run: |
+                ls -lha ./public/content
+                
+            
 
