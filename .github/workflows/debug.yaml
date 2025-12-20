@@ -5,15 +5,18 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - name: Checkout app and submodule
+              uses: actions/checkout@v4
               with: 
                 submodules: recursive
                 fetch-depth: 0
                 token: ${{ secrets.CONTENT_SUBMOD_PAT }}
-            - uses: pnpm/action-setup@v4
+            - name: setup pnpm
+              uses: pnpm/action-setup@v4
               with:
                 version: 10
-            - uses: actions/setup-node@v4
+            - name: setup node
+              uses: actions/setup-node@v4
               with:
                 cache: pnpm
             - run: pnpm install --frozen-lockfile
