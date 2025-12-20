@@ -6,10 +6,10 @@
     "dev": "vite --port 3000",
     "build": "vite build && tsc",
     "preview": "vite preview",
-    "test": "vitest run",
     "lint": "eslint",
     "format": "prettier",
-    "check": "prettier --write . && eslint --fix"
+    "check": "prettier --write . && eslint --fix",
+    "build-content": "npx tsx ./scripts/build-content.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
