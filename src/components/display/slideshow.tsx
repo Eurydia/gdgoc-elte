@@ -88,8 +88,18 @@ export const SlideShow: FC<Props> = ({ items }) => {
       )}
       <Box ref={sliderRef} className="keen-slider">
         {items.map(({ thumbnail, title, to }, i) => (
-          <div key={i} className="keen-slider__slide">
-            <Paper elevation={0}>
+          <Box key={i} className="keen-slider__slide" padding={4}>
+            <Paper
+              elevation={0}
+              sx={({ palette, spacing }) => ({
+                borderWidth: 4,
+                boxShadow: `${spacing(2)} ${spacing(2)} ${palette.grey['A700']}`,
+                backgroundColor: palette.primary.dark,
+                color: palette.primary.contrastText,
+                overflow: 'hidden',
+                borderRadius: 4,
+              })}
+            >
               <CardMedia
                 component={'img'}
                 src={thumbnail}
@@ -101,6 +111,7 @@ export const SlideShow: FC<Props> = ({ items }) => {
                   padding: 2,
                   width: '100%',
                   display: 'block',
+                  color: 'inherit',
                 }}
                 component={'span'}
                 title={title}
@@ -108,7 +119,7 @@ export const SlideShow: FC<Props> = ({ items }) => {
                 {title}
               </StyledLink>
             </Paper>
-          </div>
+          </Box>
         ))}
       </Box>
     </Stack>

@@ -44,7 +44,7 @@ function App() {
             loading="lazy"
           />
           <StyledLink
-            to={'/updates'}
+            to={'/updates/$'}
             sx={{
               padding: 2,
               width: '100%',
