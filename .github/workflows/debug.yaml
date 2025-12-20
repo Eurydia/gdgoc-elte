@@ -6,7 +6,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout app and submodule
-              uses: actions/checkout@v4
+              uses: actions/checkout@v5
               with: 
                 submodules: recursive
                 fetch-depth: 0
@@ -17,12 +17,14 @@ jobs:
                 version: 10
             - name: setup node
               uses: actions/setup-node@v4
-              with:
-                cache: pnpm
             - run: pnpm install --frozen-lockfile
-            - run: pnpm run build-content
             - run: |
-                ls -lha ./public/content
+                node -p "process.env.NODE_ENV"
+                pnpm config get production || true
+                pnpm config get only || true
+                pnpm list vfile || true
+            - run: pnpm run build-content
+            - run: ls -la ./public/content
                 
             
 

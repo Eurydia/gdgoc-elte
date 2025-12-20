@@ -21,12 +21,6 @@ type FrontmatterData = {
   thumbnail?: unknown
 }
 
-declare module 'vfile' {
-  interface DataMap {
-    matter: FrontmatterData
-  }
-}
-
 const processor = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -42,7 +36,7 @@ export function mdToHtmlFragment(path: string) {
   matter(file)
 
   return {
-    matter: file.data.matter,
+    matter: file.data.matter as FrontmatterData,
     content: processor.processSync(file.value.toString()).toString(),
   }
 }
