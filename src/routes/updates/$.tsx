@@ -17,8 +17,11 @@ export const Route = createFileRoute('/updates/$')({
     if (!content) {
       throw notFound()
     }
-    return { content }
+    return { content, title: curr.title }
   },
+  head: ({ loaderData }) => ({
+    meta: [{ title: `${loaderData?.title} | Updates | ${sitename}` }],
+  }),
 })
 
 function RouteComponent() {

@@ -16,7 +16,7 @@ import { getContentMap } from '@/api/content'
 
 export const Route = createFileRoute('/')({
   component: App,
-  head: () => ({ meta: [{ title: `${sitename} | Home` }] }),
+  head: () => ({ meta: [{ title: `Home | ${sitename}` }] }),
   loader: async () => {
     const contentMap = await getContentMap()
     const sortedItems = ([...Object.values(contentMap)] as Array<ContentData>)
@@ -84,7 +84,9 @@ function App() {
               />
               <StyledLink
                 to={'/updates/$'}
-                params={{ _splat: encodeURIComponent(main?.title ?? '') }}
+                params={{
+                  _splat: `${encodeURIComponent(main?.title ?? '')}.html`,
+                }}
                 sx={{
                   padding: 3,
                   display: 'block',
@@ -113,7 +115,7 @@ function App() {
                     />
                     <StyledLink
                       to={'/updates/$'}
-                      params={{ _splat: encodeURIComponent(title) }}
+                      params={{ _splat: `${encodeURIComponent(title)}.html` }}
                       sx={{
                         padding: 3,
                         display: 'block',

@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
+import { Box, Stack } from '@mui/material'
 import { getArticleContent, getContentMap } from '@/api/content'
 
 export const Route = createFileRoute('/about')({
@@ -17,11 +18,15 @@ export const Route = createFileRoute('/about')({
     return { content }
   },
   head: () => ({
-    meta: [{ title: `${sitename} | About us` }],
+    meta: [{ title: `About us | ${sitename}` }],
   }),
 })
 
 function RouteComponent() {
   const { content } = Route.useLoaderData()
-  return <div dangerouslySetInnerHTML={{ __html: content }}></div>
+  return (
+    <Stack spacing={2}>
+      <Box component="div" dangerouslySetInnerHTML={{ __html: content }}></Box>
+    </Stack>
+  )
 }
