@@ -1,14 +1,26 @@
-import { Divider, Stack, Typography } from '@mui/material'
+import {
+  Box,
+  CardMedia,
+  Divider,
+  Grid,
+  Paper,
+  Stack,
+  Typography,
+} from '@mui/material'
 import { grey } from '@mui/material/colors'
 import { createFileRoute } from '@tanstack/react-router'
 import type { ContentData } from '@/types/types'
 import { SlideShow } from '@/components/display/slideshow'
+import { StyledLink } from '@/components/nav/styled-link'
+import { getContentMap } from '@/api/content'
 
 export const Route = createFileRoute('/')({
   component: App,
   head: () => ({ meta: [{ title: `${sitename} | Home` }] }),
-  loader: ({ context: { contentMap } }) => {
-    const recentItems: Array<ContentData> = [...Object.values(contentMap)]
+  loader: async () => {
+    const contentMap = await getContentMap()
+
+    const sortedItems: Array<ContentData> = [...Object.values(contentMap)]
       .filter((a) => a.path.length > 1)
       .toSorted((a, b) => {
         const da = new Date(a.created)
@@ -21,94 +33,100 @@ export const Route = createFileRoute('/')({
         }
         return 0
       })
-      .slice(0, 4)
-    return { recentItems }
+
+    const updatedBlogs = sortedItems.filter(
+      ({ path }) => path.at(0) === 'updates',
+    )
+    return {
+      highlightItems: sortedItems.slice(0, 4),
+      updateBlogs: {
+        main: updatedBlogs.at(0),
+        secondary: updatedBlogs.slice(0, 2),
+      },
+    }
   },
 })
 
 function App() {
-  const { recentItems } = Route.useLoaderData()
-  console.debug(recentItems)
+  const {
+    highlightItems,
+    updateBlogs: { main, secondary },
+  } = Route.useLoaderData()
+
   return (
     <Stack
       spacing={8}
       divider={
-        <Divider flexItem sx={{ borderWidth: 4, borderColor: grey['A700'] }} />
+        <Divider flexItem sx={{ borderWidth: 4, borderColor: grey['800'] }} />
       }
     >
       <Stack spacing={2}>
         <Typography variant="h2">Recent</Typography>
-        <SlideShow items={recentItems} />
+        <SlideShow items={highlightItems} />
       </Stack>
-      {/* <Stack spacing={2}>
-        <Typography variant="h2">Updates</Typography>
-        <Paper elevation={0}>
-          <CardMedia
-            component={'img'}
-            src={faker.image.url()}
-            sx={{ aspectRatio: '21/10' }}
-            loading="lazy"
-          />
-          <StyledLink
-            to={'/updates/$'}
+      <Stack spacing={2}>
+        <StyledLink to="/updates" variant="h2">
+          More updates
+        </StyledLink>
+        <Box padding={4}>
+          <Paper
+            elevation={0}
             sx={{
-              padding: 2,
-              width: '100%',
-              display: 'block',
-
               overflow: 'hidden',
-              whiteSpace: 'nowrap',
-              textOverflow: 'ellipsis',
+              borderRadius: 4,
             }}
-            component={'span'}
-            title={faker.lorem.lines(1)}
           >
-            {faker.lorem.lines(1)}
-          </StyledLink>
-        </Paper>
-        <Grid
-          container
-          columns={{ md: 2 }}
-          spacing={2}
-          sx={{ alignItems: 'stretch' }}
-        >
-          {faker.helpers
-            .multiple(
-              () => ({
-                thumbnail: faker.image.url(),
-                title: faker.lorem.lines(1),
-                to: '/',
-              }),
-              { count: 2 },
+            <CardMedia
+              component={'img'}
+              src={main?.thumbnail}
+              sx={{ aspectRatio: '21/10' }}
+              loading="lazy"
+            />
+            <StyledLink
+              to={'/updates/$'}
+              params={{ _splat: encodeURIComponent(main?.title ?? '') }}
+              sx={{
+                padding: 3,
+                display: 'block',
+              }}
+            >
+              {main?.title}
+            </StyledLink>
+          </Paper>
+        </Box>
+        <Grid container columns={{ md: 2 }} spacing={2}>
+          {secondary.map(({ thumbnail, title }, i) => {
+            return (
+              <Grid size={1} key={i}>
+                <Paper
+                  elevation={0}
+                  sx={{
+                    overflow: 'hidden',
+                    borderRadius: 4,
+                  }}
+                >
+                  <CardMedia
+                    component={'img'}
+                    src={thumbnail}
+                    sx={{ aspectRatio: '21/10' }}
+                    loading="lazy"
+                  />
+                  <StyledLink
+                    to={'/updates/$'}
+                    params={{ _splat: encodeURIComponent(title) }}
+                    sx={{
+                      padding: 3,
+                      display: 'block',
+                    }}
+                  >
+                    {title}
+                  </StyledLink>
+                </Paper>
+              </Grid>
             )
-            .map(({ thumbnail, title, to }, i) => {
-              return (
-                <Grid size={1} key={i} display={'flex'}>
-                  <Paper elevation={0}>
-                    <CardMedia
-                      component={'img'}
-                      src={thumbnail}
-                      sx={{ aspectRatio: '21/10' }}
-                      loading="lazy"
-                    />
-                    <StyledLink
-                      to={to}
-                      sx={{
-                        padding: 2,
-                        width: '100%',
-                        display: 'block',
-                      }}
-                      component={'span'}
-                      title={title}
-                    >
-                      {title}
-                    </StyledLink>
-                  </Paper>
-                </Grid>
-              )
-            })}
+          })}
         </Grid>
-      </Stack> */}
+      </Stack>
     </Stack>
   )
 }

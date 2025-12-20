@@ -12,6 +12,8 @@ import {
   Paper,
   Stack,
   Toolbar,
+  Tooltip,
+  Typography,
 } from '@mui/material'
 import 'keen-slider/keen-slider.min.css'
 import { StyledLink } from '../nav/styled-link'
@@ -36,22 +38,26 @@ export const SlideShow: FC<Props> = ({ items }) => {
           sx={{ justifyContent: 'space-between' }}
         >
           <Stack direction={'row'} spacing={0.5} useFlexGap>
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation()
-                instanceRef.current?.prev()
-              }}
-            >
-              <KeyboardArrowLeftRounded />
-            </IconButton>
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation()
-                instanceRef.current?.next()
-              }}
-            >
-              <KeyboardArrowRightRounded />
-            </IconButton>
+            <Tooltip title={<Typography>Previous</Typography>}>
+              <IconButton
+                onClick={(e) => {
+                  e.stopPropagation()
+                  instanceRef.current?.prev()
+                }}
+              >
+                <KeyboardArrowLeftRounded />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title={<Typography>Next</Typography>}>
+              <IconButton
+                onClick={(e) => {
+                  e.stopPropagation()
+                  instanceRef.current?.next()
+                }}
+              >
+                <KeyboardArrowRightRounded />
+              </IconButton>
+            </Tooltip>
           </Stack>
           <Pagination
             hideNextButton
@@ -76,7 +82,7 @@ export const SlideShow: FC<Props> = ({ items }) => {
         </Toolbar>
       )}
       <Box ref={sliderRef} className="keen-slider">
-        {items.map(({ thumbnail, title }, i) => (
+        {items.map(({ thumbnail, title, path }, i) => (
           <Box key={i} className="keen-slider__slide" padding={4}>
             <Paper
               elevation={0}
@@ -96,7 +102,7 @@ export const SlideShow: FC<Props> = ({ items }) => {
                 sx={{ aspectRatio: '21/10' }}
               />
               <StyledLink
-                to={'/'}
+                to={path.map((p) => encodeURIComponent(p)).join('/') + '.html'}
                 variant="h5"
                 component={'span'}
                 title={title}
