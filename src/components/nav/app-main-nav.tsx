@@ -8,6 +8,7 @@ export const AppMainNav: FC = () => {
     <Toolbar sx={{ justifyContent: 'space-between' }} disableGutters>
       <StyledLink to="/">GDGoC ELTE</StyledLink>
       <Stack direction={'row'} spacing={4} useFlexGap flexWrap={'wrap'}>
+        <StyledLink to="/updates">Updates</StyledLink>
         <StyledLink to="/about">About us</StyledLink>
         <Link
           color="textPrimary"
