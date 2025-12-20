@@ -1,7 +1,5 @@
-import type { FileRouteTypes } from '../routeTree.gen'
-
 export type Article = {
+  created: string
   thumbnail: string
-  to: FileRouteTypes['to']
   title: string
 }
