@@ -1,5 +1,3 @@
-import { AppMainNav } from '@/components/nav/app-main-nav'
-import { Theme } from '@/theme'
 import {
   Container,
   CssBaseline,
@@ -9,6 +7,9 @@ import {
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { Theme } from '@/theme'
+import { AppMainNav } from '@/components/nav/app-main-nav'
+import { ContentMapSchema } from '@/types/types'
 
 const globalStyles = (
   <GlobalStyles
@@ -27,7 +28,19 @@ const globalStyles = (
 )
 
 export const Route = createRootRoute({
-  component: () => (
+  beforeLoad: async () => {
+    const url = new URL('/content/content-map.json', import.meta.url)
+    const resp = await fetch(url, { headers: { Accept: 'application/json' } })
+    const contentMap = await resp
+      .json()
+      .then((data) => ContentMapSchema.parseAsync(data))
+    return { contentMap }
+  },
+  component: Root,
+})
+
+function Root() {
+  return (
     <>
       <HeadContent />
       <ThemeProvider theme={Theme}>
@@ -50,5 +63,5 @@ export const Route = createRootRoute({
         ]}
       />
     </>
-  ),
-})
+  )
+}

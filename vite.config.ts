@@ -28,5 +28,6 @@ export default defineConfig({
     linktreeURL: JSON.stringify(
       'https://eurydia.github.io/gdgoc-elte-linktree/',
     ),
+    sitename: JSON.stringify('GDGoC ELTE'),
   },
 })

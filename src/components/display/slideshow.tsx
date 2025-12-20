@@ -1,4 +1,3 @@
-import type { Article } from '@/types/types'
 import {
   Circle,
   CircleOutlined,
@@ -13,30 +12,20 @@ import {
   Paper,
   Stack,
   Toolbar,
-  useTheme,
 } from '@mui/material'
 import 'keen-slider/keen-slider.min.css'
-import { useKeenSlider } from 'keen-slider/react'
-import { useState, type FC } from 'react'
 import { StyledLink } from '../nav/styled-link'
+import type { FC } from 'react'
+import type { ContentData } from '@/types/types'
+import { useHighlightSlideshow } from '@/hooks/useHighlightSlideshow'
 
-type Props = { items: Article[] }
+const BRAND_COLORS = ['#4285F4', '#EA4335', '#F9AB00', '#34A853'] as const
+
+type Props = { items: Array<ContentData> }
 
 export const SlideShow: FC<Props> = ({ items }) => {
-  const theme = useTheme()
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [loaded, setLoaded] = useState(false)
-  const [sliderRef, instanceRef] = useKeenSlider<HTMLDivElement>({
-    loop: true,
-    slides: { spacing: parseInt(theme.spacing(2).slice(0, -2)) },
-    initial: 0,
-    slideChanged: (slider) => {
-      setCurrentSlide(slider.track.details.rel)
-    },
-    created: () => {
-      setLoaded(true)
-    },
-  })
+  const { currentSlide, instanceRef, loaded, sliderRef } =
+    useHighlightSlideshow()
 
   return (
     <Stack spacing={0.5}>
@@ -87,15 +76,16 @@ export const SlideShow: FC<Props> = ({ items }) => {
         </Toolbar>
       )}
       <Box ref={sliderRef} className="keen-slider">
-        {items.map(({ thumbnail, title, to }, i) => (
+        {items.map(({ thumbnail, title }, i) => (
           <Box key={i} className="keen-slider__slide" padding={4}>
             <Paper
               elevation={0}
               sx={({ palette, spacing }) => ({
                 borderWidth: 4,
-                boxShadow: `${spacing(2)} ${spacing(2)} ${palette.grey['A700']}`,
-                backgroundColor: palette.primary.dark,
-                color: palette.primary.contrastText,
+                boxShadow: `${spacing(2)} ${spacing(2)} ${palette.grey['800']}`,
+                backgroundColor: BRAND_COLORS[i],
+                color: palette.getContrastText(BRAND_COLORS[i]),
+                textDecorationColor: palette.getContrastText(BRAND_COLORS[i]),
                 overflow: 'hidden',
                 borderRadius: 4,
               })}
@@ -106,15 +96,17 @@ export const SlideShow: FC<Props> = ({ items }) => {
                 sx={{ aspectRatio: '21/10' }}
               />
               <StyledLink
-                to={to}
-                sx={{
-                  padding: 2,
-                  width: '100%',
-                  display: 'block',
-                  color: 'inherit',
-                }}
+                to={'/'}
+                variant="h5"
                 component={'span'}
                 title={title}
+                sx={{
+                  padding: 4,
+                  width: 'fit-content',
+                  display: 'block',
+                  color: 'inherit',
+                  textDecorationColor: 'inherit',
+                }}
               >
                 {title}
               </StyledLink>

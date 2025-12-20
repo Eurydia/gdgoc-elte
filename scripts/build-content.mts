@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs'
 import { globbySync } from 'globby'
 import { execFileSync } from 'node:child_process'
-import { basename, dirname, extname, join } from 'path'
+import path from 'node:path'
+import { dirname, join } from 'path'
 import { default as rehypeSanitize } from 'rehype-sanitize'
 import rehypeStringify from 'rehype-stringify'
 import remarkFrontmatter from 'remark-frontmatter'
@@ -16,6 +17,7 @@ type RouteData = {
   thumbnail: string
   title: string
   created: string
+  path: string[]
 }
 
 type FrontmatterData = {
@@ -96,11 +98,13 @@ function main() {
       continue
     }
 
-    const rawName = basename(entry.dirent.name, extname(entry.dirent.name))
-    routeData[entry.path] = {
+    const { dir, name } = path.parse(entry.path)
+
+    routeData[join(dir, `${name}.html`)] = {
       thumbnail,
       created: commitDate,
-      title: rawName,
+      title: name,
+      path: join(dir, name).split(path.sep),
     }
 
     const destPath = join(CONTENT_DEST_DIR, entry.path)
@@ -110,7 +114,7 @@ function main() {
       mkdirSync(destDir, { recursive: true })
     }
 
-    writeFileSync(join(destDir, `${rawName}.html`), htmlData.content, {
+    writeFileSync(join(destDir, `${name}.html`), htmlData.content, {
       flush: true,
       flag: 'w+',
     })
