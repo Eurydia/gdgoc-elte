@@ -1,5 +1,3 @@
-import { AppMainNav } from '@/components/nav/app-main-nav'
-import { Theme } from '@/theme'
 import {
   Container,
   CssBaseline,
@@ -9,6 +7,8 @@ import {
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
+import { Theme } from '@/theme'
+import { AppMainNav } from '@/components/nav/app-main-nav'
 
 const globalStyles = (
   <GlobalStyles
@@ -27,13 +27,17 @@ const globalStyles = (
 )
 
 export const Route = createRootRoute({
-  component: () => (
+  component: Root,
+})
+
+function Root() {
+  return (
     <>
       <HeadContent />
       <ThemeProvider theme={Theme}>
         <CssBaseline />
         {globalStyles}
-        <Container maxWidth="md" sx={{ paddingY: 2 }}>
+        <Container maxWidth="md" sx={{ paddingY: 4 }}>
           <AppMainNav />
           <Outlet />
         </Container>
@@ -50,5 +54,5 @@ export const Route = createRootRoute({
         ]}
       />
     </>
-  ),
-})
+  )
+}

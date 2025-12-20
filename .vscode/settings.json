@@ -9,8 +9,8 @@
     "**/routeTree.gen.ts": true
   },
   "editor.codeActionsOnSave": {
-    "source.sortImports": "always",
-    "source.removeUnusedImports": "explicit"
+    "source.removeUnusedImports": "explicit",
+    "source.fixAll.eslint": "explicit"
   },
   "typescript.suggest.autoImports": true
 }

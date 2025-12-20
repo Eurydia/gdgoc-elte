@@ -1,6 +1,7 @@
 import { createTheme } from '@mui/material'
 import { grey } from '@mui/material/colors'
 import 'keen-slider/keen-slider.min.css'
+
 export const Theme = createTheme({
   typography: {
     fontFamily: '"JetBrains Mono", monospace',

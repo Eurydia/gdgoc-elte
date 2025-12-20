@@ -1,10 +1,10 @@
-import type { Article } from '@/types/types'
+import type { ContentData } from '@/types/types'
 import { CardMedia, Paper } from '@mui/material'
 import type { FC } from 'react'
 import { StyledLink } from '../nav/styled-link'
 
 type Props = {
-  article: Article
+  article: ContentData
 }
 export const ArticleCard: FC<Props> = ({
   article: { thumbnail, title, to },
