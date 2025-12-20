@@ -19,7 +19,6 @@ export const Route = createFileRoute('/')({
   head: () => ({ meta: [{ title: `${sitename} | Home` }] }),
   loader: async () => {
     const contentMap = await getContentMap()
-
     const sortedItems = ([...Object.values(contentMap)] as Array<ContentData>)
       .filter((a) => a.path.length > 1)
       .toSorted((a, b) => {
