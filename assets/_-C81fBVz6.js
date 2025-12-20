@@ -1,0 +1,1 @@
+import{c as n,J as s,j as r,B as a}from"./index-CmMGKdq7.js";function m(){const t=n.c(2),{content:e}=s.useLoaderData();let o;return t[0]!==e?(o=r.jsx(a,{component:"div",dangerouslySetInnerHTML:{__html:e}}),t[0]=e,t[1]=o):o=t[1],o}export{m as component};
