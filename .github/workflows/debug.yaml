@@ -25,6 +25,8 @@ jobs:
               run: npm run build-content
             - name: build app
               run: npm run build
+            - name: debug
+              run: ls -la ./dist/
             - name: deploy app
               uses: peaceiris/actions-gh-pages@v4
               with:
