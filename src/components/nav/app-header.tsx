@@ -3,7 +3,7 @@ import { Link, Stack, Toolbar } from '@mui/material'
 import { StyledLink } from './styled-link'
 import type { FC } from 'react'
 
-export const AppMainNav: FC = () => {
+export const AppHeader: FC = () => {
   return (
     <Toolbar sx={{ justifyContent: 'space-between' }} disableGutters>
       <StyledLink to="/">GDGoC ELTE</StyledLink>
