@@ -16,6 +16,9 @@ export const Route = createFileRoute('/about')({
     }
     return { content }
   },
+  head: () => ({
+    meta: [{ title: `${sitename} | About us` }],
+  }),
 })
 
 function RouteComponent() {
