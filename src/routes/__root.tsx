@@ -30,7 +30,6 @@ export const Route = createRootRoute({
   component: () => (
     <>
       <HeadContent />
-
       <ThemeProvider theme={Theme}>
         <CssBaseline />
         {globalStyles}
